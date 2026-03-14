@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Community Day 2026 — App Prezentacija</title>
+<style>
+  :root {
+    --navy:   #17375E;
+    --teal:   #0094B2;
+    --teal2:  #00B4D8;
+    --white:  #FFFFFF;
+    --light:  #F5F8FB;
+    --muted:  #6B8FAD;
+    --border: #D6E4F0;
+    --dark:   #0A1929;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--dark); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+  .deck { width: 100%; height: 100%; position: relative; }
+
+  /* ── SLIDE BASE ── */
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 60px 80px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .45s cubic-bezier(.4,0,.2,1), transform .45s cubic-bezier(.4,0,.2,1);
+    transform: translateY(24px);
+  }
+  .slide.active {
+    opacity: 1; pointer-events: all; transform: translateY(0);
+  }
+  .slide.exit {
+    opacity: 0; transform: translateY(-24px);
+  }
+
+  /* ── BACKGROUNDS ── */
+  .bg-navy  { background: var(--navy); }
+  .bg-dark  { background: var(--dark); }
+  .bg-light { background: var(--light); }
+  .bg-teal  { background: linear-gradient(135deg, #0094B2 0%, #17375E 100%); }
+  .bg-split { background: linear-gradient(135deg, var(--dark) 55%, var(--navy) 55%); }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: 100%; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; width: 100%; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 18px; width: 100%; }
+
+  /* ── TYPOGRAPHY ── */
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal2); margin-bottom: 14px;
+  }
+  .eyebrow.dark { color: var(--muted); }
+  .h1 { font-size: 62px; font-weight: 800; line-height: 1.05; letter-spacing: -2px; color: var(--white); }
+  .h1 span { color: var(--teal2); }
+  .h2 { font-size: 44px; font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; }
+  .h2.light { color: var(--white); }
+  .h2.dark  { color: var(--dark); }
+  .h3 { font-size: 22px; font-weight: 700; letter-spacing: -.5px; }
+  .lead { font-size: 18px; font-weight: 400; line-height: 1.6; color: #90B4CC; margin-top: 18px; max-width: 640px; text-align: center; }
+  .lead.dark { color: #2D5278; }
+
+  /* ── CARDS ── */
+  .card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px; padding: 28px 24px;
+  }
+  .card.light {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 24px;
+    box-shadow: 0 2px 20px rgba(23,55,94,.08);
+  }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+    background: rgba(0,148,178,.15);
+  }
+  .card-icon.navy { background: rgba(23,55,94,.12); }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .card-title.dark { color: var(--dark); }
+  .card-desc { font-size: 13px; color: #7AA0BB; line-height: 1.5; }
+  .card-desc.dark { color: #4E7A9A; }
+
+  /* ── FEATURE PILL ── */
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,148,178,.15); border: 1px solid rgba(0,148,178,.3);
+    border-radius: 100px; padding: 7px 16px;
+    font-size: 13px; font-weight: 600; color: var(--teal2);
+  }
+  .pill.light {
+    background: var(--light); border-color: var(--border);
+    color: var(--navy);
+  }
+
+  /* ── STAT BOX ── */
+  .stat { text-align: center; }
+  .stat-num { font-size: 52px; font-weight: 800; letter-spacing: -2px; color: var(--teal2); line-height: 1; }
+  .stat-label { font-size: 12px; font-weight: 600; color: #7AA0BB; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
+
+  /* ── MOCKUP ── */
+  .phone {
+    width: 220px; height: 420px; border-radius: 36px;
+    border: 6px solid #1A2E44;
+    background: var(--dark);
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.05);
+    overflow: hidden; flex-shrink: 0; position: relative;
+  }
+  .phone-screen {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #0D1929 0%, #091422 100%);
+    display: flex; flex-direction: column;
+    padding: 14px 12px;
+  }
+  .phone-bar { height: 3px; border-radius: 2px; background: var(--teal); width: 60%; margin-bottom: 10px; opacity: .6; }
+  .phone-row {
+    height: 32px; border-radius: 8px;
+    background: rgba(255,255,255,.06); margin-bottom: 6px;
+    display: flex; align-items: center; padding: 0 10px; gap: 6px;
+  }
+  .phone-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .phone-line { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); flex: 1; }
+  .phone-line.sm { width: 40%; flex: none; }
+  .phone-tag { font-size: 8px; font-weight: 700; color: var(--teal2); background: rgba(0,148,178,.2); border-radius: 4px; padding: 2px 5px; }
+
+  /* ── BADGE ── */
+  .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: .5px;
+    padding: 4px 12px; border-radius: 100px;
+    display: inline-block;
+  }
+  .badge.teal  { background: rgba(0,148,178,.15); color: var(--teal2); }
+  .badge.navy  { background: rgba(23,55,94,.15); color: var(--navy); border: 1px solid rgba(23,55,94,.25); }
+
+  /* ── DIVIDER ── */
+  .divider { width: 56px; height: 3px; border-radius: 2px; background: var(--teal); margin: 20px auto; }
+  .divider.left { margin: 16px 0; }
+
+  /* ── NAV ── */
+  #nav {
+    position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 16px; z-index: 100;
+    background: rgba(10,25,41,.85); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.1); border-radius: 100px;
+    padding: 10px 24px;
+  }
+  .nav-btn {
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,.08); color: #fff; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .nav-btn:hover { background: var(--teal); }
+  #counter { font-size: 12px; font-weight: 600; color: #7AA0BB; min-width: 48px; text-align: center; }
+  .progress-track { width: 120px; height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--teal); border-radius: 2px; transition: width .4s; }
+
+  /* ── LOGO AREA ── */
+  .fs-logo {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 28px;
+  }
+  .fs-logo-box {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--white); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: var(--navy); letter-spacing: 1px;
+  }
+  .fs-logo-text { font-size: 15px; font-weight: 700; color: rgba(255,255,255,.5); letter-spacing: .5px; }
+
+  /* ── CHECKLIST ── */
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .check-list li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px; font-weight: 500; color: #90B4CC;
+  }
+  .check-list li::before {
+    content: '✓'; width: 22px; height: 22px; border-radius: 6px;
+    background: rgba(0,148,178,.2); color: var(--teal2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; gap: 0; width: 100%; }
+  .tl-item { display: flex; gap: 20px; align-items: flex-start; padding-bottom: 20px; position: relative; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ''; position: absolute; left: 18px; top: 36px; bottom: 0;
+    width: 2px; background: rgba(0,148,178,.2);
+  }
+  .tl-item:last-child::before { display: none; }
+  .tl-dot {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(0,148,178,.15); border: 1px solid rgba(0,148,178,.3);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .tl-content { flex: 1; }
+  .tl-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: #7AA0BB; line-height: 1.5; }
+
+  /* ── SLIDE-SPECIFIC ── */
+  .s1-meta { font-size: 13px; color: #4E7A9A; margin-top: 28px; letter-spacing: 1px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+
+  /* ── SLIDE 5 specific — screen mockup grid ── */
+  .ui-box {
+    border-radius: 12px; padding: 18px; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 8px;
+  }
+  .ui-label { font-size: 10px; font-weight: 700; color: var(--teal); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .ui-row { height: 28px; border-radius: 6px; background: rgba(255,255,255,.07); display: flex; align-items: center; padding: 0 10px; gap: 6px; }
+  .ui-avatar { width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; }
+  .ui-text { height: 5px; border-radius: 3px; background: rgba(255,255,255,.15); flex: 1; }
+  .ui-text.sm { flex: 0 0 40%; }
+  .ui-vote { font-size: 9px; font-weight: 700; color: var(--teal2); background: rgba(0,148,178,.2); padding: 2px 7px; border-radius: 4px; }
+
+  /* outro */
+  .qr-mock {
+    width: 140px; height: 140px; border-radius: 16px;
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 8px rgba(255,255,255,.08);
+    flex-shrink: 0;
+  }
+  .qr-inner {
+    width: 108px; height: 108px;
+    background:
+      repeating-conic-gradient(var(--dark) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
+      repeating-conic-gradient(var(--dark) 0% 25%, transparent 0% 50%) 5px 5px / 10px 10px;
+    border-radius: 6px; opacity: .85;
+  }
+
+  @media (max-width: 900px) {
+    .slide { padding: 40px 30px; }
+    .h1 { font-size: 40px; }
+    .h2 { font-size: 30px; }
+    .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 1 — TITLE
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-dark active" id="s0">
+    <div class="fs-logo">
+      <div class="fs-logo-box">FS</div>
+      <span class="fs-logo-text">Fiscal Solutions</span>
+    </div>
+    <div class="eyebrow">Community Day · Novi Sad · 14. mart 2026.</div>
+    <h1 class="h1" style="text-align:center">Mobilna<br/><span>Event Aplikacija</span></h1>
+    <p class="lead">Kompletna digitalna platforma za upravljanje konferencijom — prijava učesnika, Q&A, ankete, networking i još mnogo toga.</p>
+    <div class="tag-cloud">
+      <span class="pill">React Native</span>
+      <span class="pill">Expo</span>
+      <span class="pill">iOS · Android · Web</span>
+      <span class="pill">Cross-platform</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 2 — OVERVIEW / NUMBERS
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-navy" id="s1">
+    <div class="eyebrow">Platforma u brojevima</div>
+    <h2 class="h2 light" style="text-align:center;margin-bottom:48px">Sve što event treba,<br/>na jednom mestu</h2>
+    <div class="grid-4">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Ekrana</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Platforme</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Jezika</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Korisnika</div>
+      </div>
+    </div>
+    <div class="divider" style="margin-top:48px"></div>
+    <div class="tag-cloud">
+      <span class="pill">Prijava</span>
+      <span class="pill">Program</span>
+      <span class="pill">Q&A</span>
+      <span class="pill">Ankete</span>
+      <span class="pill">Networking</span>
+      <span class="pill">Admin panel</span>
+      <span class="pill">AI asistent</span>
+      <span class="pill">Chat</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 3 — AUTENTIFIKACIJA
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-dark" id="s2">
+    <div style="display:flex;align-items:center;gap:60px;width:100%">
+      <div style="flex:1">
+        <div class="eyebrow">Bezbedna prijava</div>
+        <h2 class="h2 light" style="margin-bottom:24px">Moderna<br/>autentifikacija</h2>
+        <ul class="check-list">
+          <li>Email + lozinka prijava</li>
+          <li>Passkey / Face ID / Touch ID</li>
+          <li>Biometrijska autentifikacija (iOS, Android)</li>
+          <li>WebAuthn za web pregledač</li>
+          <li>Automatska obnova sesije</li>
+          <li>Uloge: Učesnik · Govornik · Admin</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;align-items:center">
+        <div class="phone">
+          <div class="phone-screen">
+            <div style="text-align:center;padding:20px 0 12px">
+              <div style="width:64px;height:64px;border-radius:16px;background:#fff;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#17375E">FS</div>
+              <div style="font-size:13px;font-weight:700;color:#F0F8FF">Community Day</div>
+              <div style="font-size:10px;color:#4E7A9A;margin-top:2px">Fiscal Solutions · Novi Sad</div>
+            </div>
+            <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:14px;margin:0 2px">
+              <div style="height:28px;border-radius:7px;background:rgba(255,255,255,.08);margin-bottom:8px"></div>
+              <div style="height:28px;border-radius:7px;background:rgba(255,255,255,.08);margin-bottom:12px"></div>
+              <div style="height:36px;border-radius:9px;background:#0094B2;display:flex;align-items:center;justify-content:center">
+                <span style="font-size:12px;font-weight:700;color:#fff">Prijavi se</span>
+              </div>
+              <div style="height:1px;background:rgba(255,255,255,.08);margin:12px 0"></div>
+              <div style="height:34px;border-radius:9px;border:1px solid rgba(0,148,178,.4);display:flex;align-items:center;justify-content:center;gap:8px">
+                <span style="font-size:11px;font-weight:600;color:#0094B2">Passkey prijava</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="badge teal">Biometrics enabled</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 4 — PROGRAM / RASPORED
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-light" id="s3">
+    <div style="display:flex;align-items:center;gap:60px;width:100%">
+      <div style="flex:1">
+        <div class="eyebrow dark">Raspored događaja</div>
+        <h2 class="h2 dark" style="margin-bottom:24px">Interaktivni<br/>program konferencije</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot" style="font-size:12px;font-weight:800;color:#0094B2">KAL</div>
+            <div class="tl-content">
+              <div class="tl-title" style="color:#0A1929">Prikaz rasporeda</div>
+              <div class="tl-desc" style="color:#4E7A9A">Sve sesije sa vremenom, govornikom i salom. Vizuelna timeline navigacija.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="font-size:12px;font-weight:800;color:#0094B2">OBA</div>
+            <div class="tl-content">
+              <div class="tl-title" style="color:#0A1929">Sačuvaj sesije</div>
+              <div class="tl-desc" style="color:#4E7A9A">Korisnici čuvaju sesije od interesa i primaju push notifikacije pre početka.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="font-size:12px;font-weight:800;color:#0094B2">OCN</div>
+            <div class="tl-content">
+              <div class="tl-title" style="color:#0A1929">Ocenjivanje sesija</div>
+              <div class="tl-desc" style="color:#4E7A9A">Učesnici ocenjuju prezentacije 1–5. Rezultati vidljivi organizatoru.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="font-size:9px;font-weight:800;color:#F43F5E;letter-spacing:.5px">LIVE</div>
+            <div class="tl-content">
+              <div class="tl-title" style="color:#0A1929">Live indikator</div>
+              <div class="tl-desc" style="color:#4E7A9A">Aktivna sesija istaknuta u realnom vremenu na Home ekranu.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:280px">
+        <div style="background:#17375E;border-radius:14px;padding:16px 20px;border-left:4px solid #0094B2">
+          <div style="font-size:10px;font-weight:700;color:#0094B2;letter-spacing:1px;margin-bottom:6px">10:00 · SALA A</div>
+          <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">Regulatorne promene u fiskalizaciji 2026</div>
+          <div style="font-size:12px;color:#90B4CC">Ana Jovanović · FiskalPro</div>
+          <div style="margin-top:10px;display:flex;gap:6px">
+            <span style="font-size:9px;background:rgba(0,148,178,.2);color:#0094B2;padding:3px 8px;border-radius:5px;font-weight:700">Regulativa</span>
+            <span style="font-size:9px;background:rgba(255,255,255,.1);color:#90B4CC;padding:3px 8px;border-radius:5px">Sačuvano</span>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #D6E4F0;border-radius:14px;padding:16px 20px;border-left:4px solid #22C55E">
+          <div style="font-size:10px;font-weight:700;color:#0094B2;letter-spacing:1px;margin-bottom:6px">11:00 · SALA B</div>
+          <div style="font-size:14px;font-weight:700;color:#0A1929;margin-bottom:4px">Budućnost POS sistema</div>
+          <div style="font-size:12px;color:#4E7A9A">Marko Petrović · RetailTech</div>
+          <div style="margin-top:10px;display:flex;align-items:center;gap:4px">
+            <span style="color:#F59E0B;font-size:13px">★★★★★</span>
+            <span style="font-size:10px;color:#4E7A9A">Ocenjeno</span>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #D6E4F0;border-radius:14px;padding:16px 20px;opacity:.6">
+          <div style="font-size:10px;font-weight:700;color:#6B8FAD;letter-spacing:1px;margin-bottom:6px">13:30 · SALA A</div>
+          <div style="font-size:14px;font-weight:700;color:#0A1929;margin-bottom:4px">Retail tehnologije — case study</div>
+          <div style="font-size:12px;color:#4E7A9A">Jelena Simić · Omega Retail</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 5 — Q&A + ANKETE
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-dark" id="s4">
+    <div class="eyebrow">Interakcija sa publikom</div>
+    <h2 class="h2 light" style="text-align:center;margin-bottom:40px">Q&A sistem &amp; Ankete</h2>
+    <div class="grid-3" style="align-items:start">
+      <div class="card">
+        <div class="card-icon" style="font-size:12px;font-weight:800;color:#0094B2">Q&A</div>
+        <div class="card-title">Pitanja publike</div>
+        <div class="card-desc">Učesnici postavljaju pitanja uživo. Glasanje za najpopularnija — top pitanje istaknuto.</div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
+          <div class="ui-box" style="padding:10px">
+            <div class="ui-row" style="background:rgba(0,148,178,.15);border:1px solid rgba(0,148,178,.3)">
+              <div class="ui-avatar" style="background:#F43F5E"></div>
+              <div class="ui-text"></div>
+              <div class="ui-vote">▲ 12</div>
+            </div>
+            <div class="ui-row">
+              <div class="ui-avatar" style="background:#3B6EF8"></div>
+              <div class="ui-text"></div>
+              <div class="ui-vote">▲ 7</div>
+            </div>
+            <div class="ui-row">
+              <div class="ui-avatar" style="background:#7C3AED"></div>
+              <div class="ui-text"></div>
+              <div class="ui-vote">▲ 3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="font-size:12px;font-weight:800;color:#0094B2">POL</div>
+        <div class="card-title">Live ankete</div>
+        <div class="card-desc">Organizator pokreće ankete tokom događaja. Rezultati u realnom vremenu. Svaki korisnik glasa jednom.</div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:5px">
+          <div style="background:rgba(255,255,255,.04);border-radius:8px;padding:10px 12px;font-size:11px;color:#90B4CC">
+            <div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:8px">Koja tema vam je najzanimljivija?</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="position:relative;height:20px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:42%;background:rgba(0,148,178,.35);border-radius:5px"></div>
+                <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:9px;font-weight:700;color:#0094B2">AI u fiskalizaciji</span>
+                <span style="position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:9px;color:#7AA0BB">42%</span>
+              </div>
+              <div style="position:relative;height:20px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden">
+                <div style="position:absolute;left:0;top:0;bottom:0;width:28%;background:rgba(255,255,255,.08);border-radius:5px"></div>
+                <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:9px;color:#90B4CC">Cloud POS</span>
+                <span style="position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:9px;color:#7AA0BB">28%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="font-size:12px;font-weight:800;color:#0094B2">SPK</div>
+        <div class="card-title">Pitaj govornika</div>
+        <div class="card-desc">Privatni zahtevi za pitanja direktno govorniku. Govornici vide sve zahteve u Aktivni event tabu.</div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
+          <div style="background:rgba(0,148,178,.1);border:1px solid rgba(0,148,178,.25);border-radius:8px;padding:10px 12px">
+            <div style="font-size:9px;font-weight:700;color:#0094B2;margin-bottom:4px">→ Ana Jovanović</div>
+            <div style="font-size:10px;color:#90B4CC;line-height:1.4">Zanima me vaše iskustvo sa novim zakonskim promenama u EU...</div>
+            <div style="font-size:9px;color:#7AA0BB;margin-top:6px">✓ Zahtev poslat</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border-radius:8px;padding:10px 12px;font-size:10px;color:#7AA0BB">
+            Govornik prima notifikaciju
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 6 — NETWORKING
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-teal" id="s5">
+    <div style="display:flex;align-items:center;gap:60px;width:100%">
+      <div style="flex:1">
+        <div class="eyebrow" style="color:rgba(255,255,255,.6)">Upravljanje kontaktima</div>
+        <h2 class="h2 light" style="margin-bottom:24px">Networking<br/>na sledeći nivo</h2>
+        <p style="font-size:16px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:28px">
+          Direktori učesnika sa filtriranjem po interesovanjima, brzim conectom i in-app chat porukom.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff">SRH</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#fff">Pretraga i filteri</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.6)">Po imenu, kompaniji ili oblasti interesovanja</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff">PRF</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#fff">Detaljni profili</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.6)">Bio, ekspertiza, jezici, kontakt podaci</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff">MSG</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#fff">In-app poruke</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.6)">Direktan chat sa svakim učesnikom</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:260px">
+        <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(10px)">
+          <div style="width:42px;height:42px;border-radius:10px;background:#F43F5E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">AJ</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:700;color:#fff">Ana Jovanović</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6)">Direktor prodaje · FiskalPro</div>
+            <div style="display:flex;gap:4px;margin-top:4px">
+              <span style="font-size:9px;background:rgba(255,255,255,.15);color:#fff;padding:2px 6px;border-radius:4px">Regulativa</span>
+              <span style="font-size:9px;background:rgba(255,255,255,.15);color:#fff;padding:2px 6px;border-radius:4px">B2B</span>
+            </div>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.9);background:rgba(255,255,255,.15);padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.25)">Dodaj</div>
+        </div>
+        <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(10px)">
+          <div style="width:42px;height:42px;border-radius:10px;background:#3B6EF8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">MP</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:700;color:#fff">Marko Petrović</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6)">CTO · RetailTech Serbia</div>
+            <div style="display:flex;gap:4px;margin-top:4px">
+              <span style="font-size:9px;background:rgba(255,255,255,.15);color:#fff;padding:2px 6px;border-radius:4px">Cloud</span>
+              <span style="font-size:9px;background:rgba(255,255,255,.15);color:#fff;padding:2px 6px;border-radius:4px">AI/ML</span>
+            </div>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:#22C55E;background:rgba(34,197,94,.15);padding:5px 10px;border-radius:6px;border:1px solid rgba(34,197,94,.3)">✓ Dodano</div>
+        </div>
+        <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(10px)">
+          <div style="width:42px;height:42px;border-radius:10px;background:#0D9488;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">NV</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:700;color:#fff">Nikola Vasić</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6)">Osnivač · CloudPOS</div>
+            <div style="display:flex;gap:4px;margin-top:4px">
+              <span style="font-size:9px;background:rgba(255,255,255,.15);color:#fff;padding:2px 6px;border-radius:4px">SaaS</span>
+              <span style="font-size:9px;background:rgba(255,255,255,.15);color:#fff;padding:2px 6px;border-radius:4px">Startap</span>
+            </div>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.9);background:rgba(255,255,255,.15);padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.25)">Dodaj</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 7 — ADMIN DASHBOARD
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-dark" id="s6">
+    <div class="eyebrow">Organizator</div>
+    <h2 class="h2 light" style="text-align:center;margin-bottom:36px">Admin Dashboard</h2>
+    <div style="display:flex;gap:20px;width:100%;align-items:start">
+      <!-- stats -->
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:200px">
+        <div style="background:rgba(0,148,178,.1);border:1px solid rgba(0,148,178,.25);border-radius:14px;padding:18px 20px;text-align:center">
+          <div style="font-size:36px;font-weight:800;color:#0094B2;letter-spacing:-1px">87%</div>
+          <div style="font-size:11px;font-weight:600;color:#7AA0BB;text-transform:uppercase;letter-spacing:1px;margin-top:4px">Odaziv</div>
+        </div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;text-align:center">
+          <div style="font-size:36px;font-weight:800;color:#22C55E;letter-spacing:-1px">142</div>
+          <div style="font-size:11px;font-weight:600;color:#7AA0BB;text-transform:uppercase;letter-spacing:1px;margin-top:4px">Glasova</div>
+        </div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;text-align:center">
+          <div style="font-size:36px;font-weight:800;color:#F59E0B;letter-spacing:-1px">38</div>
+          <div style="font-size:11px;font-weight:600;color:#7AA0BB;text-transform:uppercase;letter-spacing:1px;margin-top:4px">Pitanja</div>
+        </div>
+      </div>
+      <!-- tabs preview -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:8px">
+          <div style="background:#0094B2;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;color:#fff">Prisutni</div>
+          <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:8px 16px;font-size:12px;font-weight:600;color:#7AA0BB">Ankete</div>
+          <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:8px 16px;font-size:12px;font-weight:600;color:#7AA0BB">Pitanja</div>
+          <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:8px 16px;font-size:12px;font-weight:600;color:#7AA0BB">Utisci</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;border-radius:8px;background:#F43F5E;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">AJ</div>
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:600;color:#F0F8FF">Ana Jovanović</div>
+              <div style="font-size:11px;color:#7AA0BB">Direktor prodaje · FiskalPro</div>
+            </div>
+            <div style="background:rgba(34,197,94,.15);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#22C55E">✓ Prisutan</div>
+            <div style="font-size:11px;color:#4E7A9A">09:14</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;border-radius:8px;background:#3B6EF8;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">MP</div>
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:600;color:#F0F8FF">Marko Petrović</div>
+              <div style="font-size:11px;color:#7AA0BB">CTO · RetailTech Serbia</div>
+            </div>
+            <div style="background:rgba(34,197,94,.15);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#22C55E">✓ Prisutan</div>
+            <div style="font-size:11px;color:#4E7A9A">09:22</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;border-radius:8px;background:#7C3AED;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">SL</div>
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:600;color:#F0F8FF">Stefan Lazić</div>
+              <div style="font-size:11px;color:#7AA0BB">Senior developer · POS Solutions</div>
+            </div>
+            <div style="background:rgba(34,197,94,.15);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#22C55E">✓ Prisutan</div>
+            <div style="font-size:11px;color:#4E7A9A">09:31</div>
+          </div>
+        </div>
+        <div style="background:rgba(0,148,178,.06);border:1px solid rgba(0,148,178,.15);border-radius:10px;padding:12px 16px">
+          <div style="font-size:11px;font-weight:700;color:#0094B2;margin-bottom:4px">Admin može označiti pitanje kao odgovoreno</div>
+          <div style="font-size:12px;color:#7AA0BB">Praćenje Q&A toka · guestbook utisaka · analitika glasanja</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 8 — DODATNI FEATURES
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-light" id="s7">
+    <div class="eyebrow dark">Kompletna platforma</div>
+    <h2 class="h2 dark" style="text-align:center;margin-bottom:36px">Sve što trebate<br/>za uspešan event</h2>
+    <div class="grid-4">
+      <div class="card light">
+        <div class="card-icon navy" style="font-size:11px;font-weight:800;color:#17375E">AI</div>
+        <div class="card-title dark">AI Asistent</div>
+        <div class="card-desc dark">Integrisani chatbot za brze odgovore o programu, govornikcima i logistici.</div>
+      </div>
+      <div class="card light">
+        <div class="card-icon navy" style="font-size:11px;font-weight:800;color:#17375E">MAP</div>
+        <div class="card-title dark">Mapa prostora</div>
+        <div class="card-desc dark">Interaktivna mapa sale, konferencijskih sala i svih lokacija unutar objekta.</div>
+      </div>
+      <div class="card light">
+        <div class="card-icon navy" style="font-size:11px;font-weight:800;color:#17375E">JUS</div>
+        <div class="card-title dark">Pravni savetnici</div>
+        <div class="card-desc dark">Sistem redova čekanja za konsultacije sa 5 pravnih savetnika. Real-time status.</div>
+      </div>
+      <div class="card light">
+        <div class="card-icon navy" style="font-size:11px;font-weight:800;color:#17375E">MSG</div>
+        <div class="card-title dark">In-app chat</div>
+        <div class="card-desc dark">Privatne poruke između učesnika. Web i mobilni interfejs. Messenger stil.</div>
+      </div>
+      <div class="card light">
+        <div class="card-icon navy" style="font-size:11px;font-weight:800;color:#17375E">LOG</div>
+        <div class="card-title dark">Guestbook</div>
+        <div class="card-desc dark">Učesnici ostavljaju pohvale, kritike i sugestije — admin vidi sve u dashboard-u.</div>
+      </div>
+      <div class="card light">
+        <div class="card-icon navy" style="font-size:11px;font-weight:800;color:#17375E">TAP</div>
+        <div class="card-title dark">Tap Challenge</div>
+        <div class="card-desc dark">Mini-igrica za zagrevanje. 60s tap takmičenje sa rang listom svih učesnika.</div>
+      </div>
+      <div class="card light">
+        <div class="card-icon navy" style="font-size:11px;font-weight:800;color:#17375E">i18n</div>
+        <div class="card-title dark">15+ jezika</div>
+        <div class="card-desc dark">Kompletan prevod UI-a. SR, EN, DE, FR, HR, SL i mnogi drugi.</div>
+      </div>
+      <div class="card light">
+        <div class="card-icon navy" style="font-size:11px;font-weight:800;color:#17375E">THM</div>
+        <div class="card-title dark">Dark / Light tema</div>
+        <div class="card-desc dark">Prilagodljiva tema sa Fiscal Solutions brendom. Po korisniku se čuva preference.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 9 — TECH STACK
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-navy" id="s8">
+    <div class="eyebrow">Arhitektura</div>
+    <h2 class="h2 light" style="text-align:center;margin-bottom:40px">Tehnološki stack</h2>
+    <div class="grid-3" style="align-items:start">
+      <div class="card">
+        <div style="font-size:11px;font-weight:700;color:#0094B2;letter-spacing:1px;margin-bottom:14px">FRONTEND</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#0094B2;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">React Native + Expo ~54</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#0094B2;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">Drawer + Stack navigacija</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#0094B2;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">Animated API</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#0094B2;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">DM Sans + Syne fontovi</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:700;color:#0094B2;letter-spacing:1px;margin-bottom:14px">STORAGE &amp; AUTH</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">AsyncStorage (perzistencija)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">WebAuthn passkeys (web)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">expo-local-authentication</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">Context API (state)</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:700;color:#0094B2;letter-spacing:1px;margin-bottom:14px">PLATFORME</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">iOS (native)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">Android (native)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">Web (ngrok deploy)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0"></div>
+            <span style="font-size:13px;color:#90B4CC">Push notifikacije</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <span class="pill">expo-notifications</span>
+      <span class="pill">expo-local-authentication</span>
+      <span class="pill">react-navigation</span>
+      <span class="pill">@expo-google-fonts</span>
+      <span class="pill">react-native-safe-area-context</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SLIDE 10 — OUTRO / CTA
+  ══════════════════════════════════════════════ -->
+  <div class="slide bg-dark" id="s9">
+    <div class="fs-logo">
+      <div class="fs-logo-box">FS</div>
+      <span class="fs-logo-text">Fiscal Solutions · Community Day 2026</span>
+    </div>
+    <div class="eyebrow">Skenirajte za pristup</div>
+    <h2 class="h2 light" style="text-align:center;margin-bottom:12px">Aplikacija je<br/><span style="color:#0094B2">već dostupna</span></h2>
+    <p style="font-size:15px;color:#7AA0BB;text-align:center;margin-bottom:36px;max-width:480px;line-height:1.6">
+      Otvorite u web pregledaču na bilo kom uređaju — bez instalacije.
+    </p>
+    <div style="display:flex;align-items:center;gap:40px">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=10&color=0A1929&bgcolor=FFFFFF&data=https%3A%2F%2Fwaterlessly-nonsupplicating-russell.ngrok-free.dev"
+        alt="QR kod"
+        style="width:160px;height:160px;border-radius:16px;box-shadow:0 0 0 8px rgba(255,255,255,.08);display:block;flex-shrink:0"
+      />
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:12px;color:#4E7A9A;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">URL</div>
+        <div style="background:rgba(0,148,178,.1);border:1px solid rgba(0,148,178,.25);border-radius:10px;padding:12px 18px;font-size:13px;color:#0094B2;font-family:monospace;word-break:break-all;max-width:360px">
+          waterlessly-nonsupplicating-russell.ngrok-free.dev
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#7AA0BB">
+            <span style="color:#22C55E">✓</span> Radi na svakom uređaju i pregledaču
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#7AA0BB">
+            <span style="color:#22C55E">✓</span> Bez instalacije — otvori i koristi
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#7AA0BB">
+            <span style="color:#22C55E">✓</span> Passkey za brzu ponovnu prijavu
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:36px;font-size:12px;color:#2D4A6B;text-align:center">
+      Novi Sad · 14. mart 2026. · Fiscal Solutions
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- ── NAVIGATION ── -->
+<div id="nav">
+  <button class="nav-btn" id="prev" onclick="go(-1)">←</button>
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+  <span id="counter">1 / 10</span>
+  <button class="nav-btn" id="next" onclick="go(1)">→</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let cur = 0;
+
+  function go(dir) {
+    const prev = cur;
+    cur = Math.max(0, Math.min(total - 1, cur + dir));
+    if (cur === prev) return;
+    slides[prev].classList.remove('active');
+    slides[prev].classList.add('exit');
+    setTimeout(() => slides[prev].classList.remove('exit'), 500);
+    slides[cur].classList.add('active');
+    document.getElementById('counter').textContent = `${cur + 1} / ${total}`;
+    document.getElementById('prog').style.width = `${((cur + 1) / total) * 100}%`;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                     { e.preventDefault(); go(-1); }
+  });
+
+  // Touch / swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+  document.addEventListener('touchend',   e => {
+    const dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 50) go(dx > 0 ? 1 : -1);
+  });
+
+  // Init progress
+  document.getElementById('prog').style.width = `${(1 / total) * 100}%`;
+</script>
+</body>
+</html>

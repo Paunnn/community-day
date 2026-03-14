@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Day — QR</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0F0F1A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .card {
+      background: #1A1A2E;
+      border: 1px solid #2D2D4A;
+      border-radius: 20px;
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .logo {
+      width: 52px; height: 52px;
+      background: #7C3AED;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 900; color: #fff; letter-spacing: 1px;
+    }
+    h1 { font-size: 20px; font-weight: 800; color: #F0F0FF; letter-spacing: -0.3px; text-align: center; }
+    p  { font-size: 13px; color: #8888AA; text-align: center; line-height: 1.5; }
+    img { border-radius: 12px; display: block; width: 240px; height: 240px; }
+    .url {
+      font-size: 12px; color: #7C3AED;
+      background: #1E1A2E;
+      border: 1px solid #2D2D4A;
+      border-radius: 8px;
+      padding: 8px 14px;
+      word-break: break-all;
+      text-align: center;
+      max-width: 280px;
+    }
+    .hint { font-size: 11px; color: #555577; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">CD</div>
+    <h1>Community Day 2026</h1>
+    <p>Skenirajte za pristup aplikaciji<br/>Fiscal Solutions · Novi Sad · 14. mart 2026.</p>
+    <img
+      src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&color=0F0F1A&bgcolor=F0F0FF&data=https%3A%2F%2Fwaterlessly-nonsupplicating-russell.ngrok-free.dev"
+      alt="QR kod"
+    />
+    <div class="url">https://waterlessly-nonsupplicating-russell.ngrok-free.dev</div>
+    <span class="hint">Desni klik na QR → Sačuvaj sliku</span>
+  </div>
+</body>
+</html>
